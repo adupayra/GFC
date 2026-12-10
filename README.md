@@ -1,4 +1,4 @@
-# GFC
+# Overview
 Generalized Feistel Cipher used to draw random numbers in a range between [0, N]. The random functions implemented are SplitMix, and AES128 with Intel SIMD instructions.
 
 I also implemented a simple N Bits LFSR as an alternative random number generator.
@@ -19,15 +19,15 @@ SplitMix is a very simple, efficient and yet robust PRNG that passes very well k
 
 ### Randomness tests results
 This section lists the randomness tests results of the PractRand Framework on the Generalized Feistel Cipher with SplitMix round function. This framework provides a collection of statistical tests to determine whether or not a sequence of bits has good randomness. It would be a good idea to combine these tests with TestU01 small/medium/big crunches tests but I assumed it was already a pretty good proof of randomness for this exercise and adapting TestU01 to 64 bits (or anything else than 32) random generators can be cumbersome (need to test lower 32 bits part, upper part, in reverse order, and alternating lower and upper part, which makes 6 long tests to conduct if we go for big crush).
-I ran 4 tests with different values for N: 64 (Fig 1), 32 (Fig 2), 16 (Fig 3) and 8 (Fig 4). As a note, to make sure the algorithm provides good randomness, we should also test on non power of 2 values, which I haven’t tried yet.
+I ran 2 tests with different values for N: 64 (Fig 1), 32 (Fig 2). As a note, to make sure the algorithm provides good randomness, we should also test on non power of 2 values, which I haven’t tried yet.
+
+<img width="867" height="872" alt="image" src="https://github.com/user-attachments/assets/5ddbfd85-7fb7-4777-a70d-b540b1449f20" /> <br>
+4 rounds GFC, 64 bits numbers generation, no failure <br>
+
+<img width="990" height="655" alt="image" src="https://github.com/user-attachments/assets/3c5c62d7-cab5-4cde-872a-ebd9a634531e" /> <br>
+32 bits, failed between 228GB and 230GB generated numbers <br>
 
 We can see that the implemented solution doesn’t fail except when the generated values exceeds the period of the internal state (Fig 2), for 32 bits, it fails between generating 228GB, which equals 231 bits, and 230 bytes, which equals
-<img width="867" height="872" alt="image" src="https://github.com/user-attachments/assets/5ddbfd85-7fb7-4777-a70d-b540b1449f20" />
-4 rounds GFC, 64 bits numbers generation, no failure
-
-<img width="990" height="655" alt="image" src="https://github.com/user-attachments/assets/3c5c62d7-cab5-4cde-872a-ebd9a634531e" />
-32 bits, failed between 228GB and 230GB generated numbers
-
 233 bits. Our period N = 232 − 1 being in this range, the result is logical.
 However some more accurate experiment should be conducted to ensure strong
 randomness on the last power of 2 of our period. Indeed, the last power of 2
