@@ -73,7 +73,7 @@ To get good randomness properties, we would need to use more robust PRNGs
 based on this technique. Maybe generators such as xoshiro256++/xoshiro256**
 [3] could give satisfying results but scaling these algorithms to work on any number
 of bits require a little bit of work (if it is possible in the first place).
-In this exercise, I implemented a Fibonacci LFSR and did not try to get beyond
+Here, I implemented a Fibonacci LFSR and did not try to get beyond
 that point.
 ## PCG
 From my researches, these types of PRNGs seemed like strong potential candidates.
