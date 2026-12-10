@@ -49,6 +49,7 @@ be enough and faster, however, to have a cryptographically secure solution, this
 round function would be far better (but not perfect as ECB is vulnerable to
 some attacks).
 <img width="996" height="887" alt="image" src="https://github.com/user-attachments/assets/38d11a8e-349f-48a3-89d3-c5f3a6bc3b63" />
+
 3 rounds GFC, 64 bits numbers generation, failure
 
 Regarding the results, I did ran a quick PractRand on only 16GB of output
