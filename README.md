@@ -40,7 +40,7 @@ generated numbers. As a reference, Mersenne Twister fails between 256 and
 we have low p-value but not low enough to assert suspicion on the randomness
 quality.
 I also ran the test with 3 Feistel rounds instead of 4, which showed statistical
-failures as expected (Fig 3)
+failures as expected.
 
 ## AES128
 As a bonus, I also implemented the AES128 in ECB mode using the intel AESNI
